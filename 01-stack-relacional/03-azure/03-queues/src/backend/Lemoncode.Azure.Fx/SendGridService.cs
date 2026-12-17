@@ -13,7 +13,7 @@ namespace Lemoncode.Azure.Fx
     {
         public async Task SendEmail()
         {
-            var apiKey = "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";
+            var apiKey = Environment.GetEnvironmentVariable("SENDGRID_API_KEY");
             var client = new SendGridClient(apiKey);
             var from = new EmailAddress("santypr@gmail.com", "Lemoncode Testing");
             var subject = "Sending with SendGrid from Azure Function is Fun";
